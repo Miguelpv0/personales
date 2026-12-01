@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#080c3a" />
+  <meta name="description" content="Me quiere, no me quiere — una flor interactiva en pixel art bajo el cielo nocturno." />
+  <meta property="og:title" content="Me quiere, no me quiere 🌸" />
+  <meta property="og:description" content="Arranca cada pétalo bajo las estrellas y descubre qué dice la flor." />
+  <meta property="og:type" content="website" />
+  <title>Me quiere, no me quiere</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' rx='3' fill='%23080c3a'/%3E%3Crect x='6' y='2' width='4' height='3' fill='%23ff8fc0'/%3E%3Crect x='6' y='11' width='4' height='3' fill='%23ff8fc0'/%3E%3Crect x='2' y='6' width='3' height='4' fill='%23a9bcff'/%3E%3Crect x='11' y='6' width='3' height='4' fill='%23a9bcff'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23ffe066'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1 id="app-title">Me quiere, no me quiere</h1>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="Controles">
+        <button id="lang-btn" class="icon-btn" type="button" title="Cambiar idioma (L)" aria-label="Cambiar idioma">
+          ES
+        </button>
+        <button id="sound-btn" class="icon-btn" type="button" title="Sonido (M)" aria-label="Activar o silenciar sonido" aria-pressed="true">
+          <svg class="icon-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M2 6h3l4-3v10L5 10H2V6zm9.5 2c0-1.2-.6-2.2-1.5-2.8v5.6c.9-.6 1.5-1.6 1.5-2.8zm1.5 0c0 2-1 3.7-2.5 4.7v1.5c2.4-1.1 4-3.5 4-6.2s-1.6-5.1-4-6.2v1.5c1.5 1 2.5 2.7 2.5 4.7z"/>
+          </svg>
+        </button>
+        <button id="reset-btn" class="icon-btn" type="button" title="Nueva flor (R)" aria-label="Plantar nueva flor">
+          <svg class="icon-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M13.5 2.5v4h-4l1.5-1.5A4.2 4.2 0 1 0 12 9.5l1.6.5A5.8 5.8 0 1 1 8 2.2c1.6 0 3 .6 4.1 1.7l1.4-1.4z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <div class="pixel-frame" id="pixel-frame">
+        <canvas id="scene" width="180" height="240" aria-label="Flor interactiva en pixel art"></canvas>
+
+        <!-- HUD flotante dentro del marco -->
+        <div class="hud-top">
+          <div id="petal-badge" class="petal-badge" aria-live="polite">
+            <span class="badge-icon" aria-hidden="true">✿</span>
+            <span id="petal-count">12</span>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div id="status-pill" class="status-pill is-idle" aria-live="polite">
+            <span id="status-text">Toca un pétalo</span>
+          </div>
+
+          <button id="new-flower-btn" class="primary-btn is-hidden" type="button">
+            Plantar otra flor
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottom-hint">
+      <span id="hint-text">Toca o haz clic en un pétalo · Espacio para arrancar · R reiniciar</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
